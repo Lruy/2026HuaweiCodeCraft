@@ -85,7 +85,7 @@
             ]
         },
         {
-            "label": "Prepare Debug Stdin",
+            "label": "Prepare Debug Stdin practice_1",
             "type": "shell",
             "command": "${workspaceFolder}/build-debug/DebugRunner",
             "args": [
@@ -100,10 +100,100 @@
             "problemMatcher": []
         },
         {
+            "label": "Prepare Debug Stdin practice_2",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_2.in",
+                "${workspaceFolder}/build-debug/practice_2.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Prepare Debug Stdin practice_3",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_3.in",
+                "${workspaceFolder}/build-debug/practice_3.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Prepare Debug Stdin practice_4",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_4.in",
+                "${workspaceFolder}/build-debug/practice_4.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Prepare Debug Stdin practice_5",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_5.in",
+                "${workspaceFolder}/build-debug/practice_5.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Prepare Debug Stdin practice_6",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_6.in",
+                "${workspaceFolder}/build-debug/practice_6.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
+            "label": "Prepare Debug Stdin practice_7",
+            "type": "shell",
+            "command": "${workspaceFolder}/build-debug/DebugRunner",
+            "args": [
+                "--dump-stdin",
+                "${workspaceFolder}/data/practice_7.in",
+                "${workspaceFolder}/build-debug/practice_7.stdin"
+            ],
+            "options": {
+                "cwd": "${workspaceFolder}"
+            },
+            "dependsOn": "Build Debug",
+            "problemMatcher": []
+        },
+        {
             "label": "build-for-debug",
             "dependsOrder": "sequence",
             "dependsOn": [
-                "Prepare Debug Stdin"
+                "Prepare Debug Stdin practice_1"
             ],
             "problemMatcher": []
         }

@@ -2,7 +2,7 @@
     "version": "0.2.0",
     "configurations": [
         {
-            "name": "Debug Solution with prepared stdin",
+            "name": "Debug Solution practice_1",
             "type": "cppdbg",
             "request": "launch",
             "program": "/bin/bash",
@@ -17,7 +17,217 @@
             "console": "integratedTerminal",
             "MIMode": "gdb",
             "miDebuggerPath": "/usr/bin/gdb",
-            "preLaunchTask": "Prepare Debug Stdin",
+            "preLaunchTask": "Prepare Debug Stdin practice_1",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_2",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_2.stdin' > '${workspaceFolder}/build-debug/practice_2.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_2",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_3",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_3.stdin' > '${workspaceFolder}/build-debug/practice_3.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_3",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_4",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_4.stdin' > '${workspaceFolder}/build-debug/practice_4.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_4",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_5",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_5.stdin' > '${workspaceFolder}/build-debug/practice_5.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_5",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_6",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_6.stdin' > '${workspaceFolder}/build-debug/practice_6.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_6",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        },
+        {
+            "name": "Debug Solution practice_7",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_7.stdin' > '${workspaceFolder}/build-debug/practice_7.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin practice_7",
             "setupCommands": [
                 {
                     "description": "Enable pretty-printing for gdb",
