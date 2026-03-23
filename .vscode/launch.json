@@ -1,0 +1,40 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Debug Solution with prepared stdin",
+            "type": "cppdbg",
+            "request": "launch",
+            "program": "/bin/bash",
+            "args": [
+                "-lc",
+                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_1.stdin' > '${workspaceFolder}/build-debug/practice_1.solution.out'"
+            ],
+            "stopAtEntry": false,
+            "cwd": "${workspaceFolder}",
+            "environment": [],
+            "externalConsole": false,
+            "console": "integratedTerminal",
+            "MIMode": "gdb",
+            "miDebuggerPath": "/usr/bin/gdb",
+            "preLaunchTask": "Prepare Debug Stdin",
+            "setupCommands": [
+                {
+                    "description": "Enable pretty-printing for gdb",
+                    "text": "-enable-pretty-printing",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Keep debugging after the shell execs into Solution",
+                    "text": "-gdb-set follow-exec-mode same",
+                    "ignoreFailures": true
+                },
+                {
+                    "description": "Allow breakpoints before Solution symbols are loaded",
+                    "text": "-gdb-set breakpoint pending on",
+                    "ignoreFailures": true
+                }
+            ]
+        }
+    ]
+}
