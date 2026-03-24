@@ -15,19 +15,10 @@ struct Vector2D {
     Vector2D operator*(double scalar) const { return Vector2D(x * scalar, y * scalar); }
 
     double Dot(const Vector2D& other) const { return x * other.x + y * other.y; }
+    double Cross(const Vector2D& other) const { return x * other.y - y * other.x; }
     double Length() const { return std::sqrt(x * x + y * y); }
+    double LengthSquared() const { return x * x + y * y; }
 
-    Vector2D Normalize() const
-    {
-        const double len = Length();
-        if (len == 0.0) {
-            return *this;
-        }
-        return Vector2D(x / len, y / len);
-    }
-
-    // Perpendicular vector 与当前向量垂直，方向为逆时针
-    Vector2D Perp() const { return Vector2D(-y, x); }
 };
 
 struct Polygon {
