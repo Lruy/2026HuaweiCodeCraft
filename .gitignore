@@ -1,3 +1,10 @@
 output/
 build/
 build-debug/
+Solution.zip
+figures/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.so

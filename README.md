@@ -74,3 +74,38 @@ bash run_and_test.sh ./data/practice_1.in
 ```
 
 如果你刚修改过 `src/` 代码，建议先按一次 `Ctrl+Shift+B`，确保 `build/Solution.cpp` 和相关构建产物已经更新。
+
+## Shapely 校验
+
+可以使用 `tools/shapely_fuzzer.py` 对 `output/*.out` 做离线校验。脚本会读取对应的 `data/*.in`，
+用 `Shapely` 检查。默认容差对齐官方判题公式，即输出向量到精确 MTV 的欧氏距离不超过 `1e-4`：
+
+1. 已重叠的 query，输出向量是否落在精确 MTV 集合的 `1e-4` 误差范围内。
+2. 原本已分离或仅接触的 query，是否等价于返回零向量（误差不超过 `1e-4`）。
+3. 若存在多个等价最优 MTV，接受任意一个 `1e-4` 误差范围内的答案。
+4. 对于校验失败的 case，自动调用 `tools/Visualize.py` 生成图片并保存到 `figures/`，默认每个数据集最多保存 5 张。
+
+首次使用前请先安装：
+
+```bash
+pip install shapely
+```
+
+常用命令：
+
+```bash
+# 校验 output/ 目录下所有已有 .out 文件
+python3 tools/shapely_fuzzer.py
+
+# 只校验 practice_1
+python3 tools/shapely_fuzzer.py practice_1
+
+# 显式指定输入/输出目录
+python3 tools/shapely_fuzzer.py --input-dir data --output-dir output
+
+# 指定失败图片输出目录
+python3 tools/shapely_fuzzer.py --figures-dir figures
+
+# 调整每个数据集的失败图片上限
+python3 tools/shapely_fuzzer.py --max-failure-figures-per-dataset 10
+```
