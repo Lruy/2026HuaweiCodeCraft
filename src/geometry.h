@@ -26,6 +26,7 @@ struct Vector2D {
         return Vector2D(x / len, y / len);
     }
 
+    // Perpendicular vector 与当前向量垂直，方向为逆时针
     Vector2D Perp() const { return Vector2D(-y, x); }
 };
 
@@ -33,8 +34,10 @@ struct Polygon {
     std::vector<Vector2D> vertices;
 
     Polygon() = default;
+    // initializer_list 作用是可以直接用花括号初始化 Polygon，例如 Polygon poly = {{0, 0}, {1, 0}, {0, 1}};
     Polygon(std::initializer_list<Vector2D> vertices_value) : vertices(vertices_value) {}
 
+    // 计算多边形的中心点，作为启发式方法的一部分
     Vector2D GetCenter() const
     {
         Vector2D center(0.0, 0.0);
