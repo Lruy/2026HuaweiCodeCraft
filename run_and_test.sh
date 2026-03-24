@@ -1,67 +1,61 @@
 #!/bin/bash
 
-SOLUTION_FILE=$1
-INPUT_FILE=$2
-OUTPUT_FILE=$3
-
-# Extract LANG_TYPE from SOLUTION_FILE extension
-case "$SOLUTION_FILE" in
-    *.c)      LANG_TYPE=C      ;;
-    *.cpp)    LANG_TYPE=CPP    ;;
-    *.java)   LANG_TYPE=JAVA   ;;
-    *.py)     LANG_TYPE=PYTHON ;;
-    *)        echo "Unsupported solution file extension: $SOLUTION_FILE"
-              exit 5
-              ;;
-esac
-
-# 处理不同语言的扩展名移除
-case $LANG_TYPE in
-    C)      BASE_NAME=$(basename "$SOLUTION_FILE" .c)      ;;
-    CPP)    BASE_NAME=$(basename "$SOLUTION_FILE" .cpp)    ;;
-    JAVA)   BASE_NAME=$(basename "$SOLUTION_FILE" .java)   ;;
-    PYTHON) BASE_NAME=$(basename "$SOLUTION_FILE" .py)     ;;
-    *)      BASE_NAME=$(basename "$SOLUTION_FILE")         ;;
-esac
+SOLUTION_FILE="./build/Solution.cpp"
+ZIP_FILE="./Solution.zip"
+INPUT_FILE=$1
+LANG_TYPE=CPP
+BASE_NAME=$(basename "$SOLUTION_FILE" .cpp)
 SOLUTION_PATH=$(dirname "$SOLUTION_FILE")
 
-if [ -z "$SOLUTION_FILE" ] || [ -z "$INPUT_FILE" ] || [ -z "$OUTPUT_FILE" ] || [ -z "$LANG_TYPE" ]; then
-    echo "Usage: $0 <solution_file> <input_file> <output_file>"
-    echo "Example: $0 ./demos/Solution.cpp ./data/sample.in ./data/sample.out"
-    echo "Supported languages: C, CPP, JAVA, PYTHON"
+if [ -z "$INPUT_FILE" ]; then
+    echo "Usage: $0 <input_file>"
+    echo "Example: $0 ./data/practice_1.in"
     exit 5
 fi
 
-case $LANG_TYPE in
-    C|CPP)
-        g++ -std=c++11 $SOLUTION_FILE -o $SOLUTION_PATH/$BASE_NAME -O2 -lpthread
-        if [ $? -ne 0 ]; then
-            echo "Compilation error: $SOLUTION_FILE compilation failed"
-            exit 2
-        fi
-        if [ ! -f $SOLUTION_PATH/$BASE_NAME ]; then
-            echo "File not found: $SOLUTION_PATH/$BASE_NAME file does not exist"
-            exit 6
-        fi
-        ;;
-    JAVA)
-        javac -d $SOLUTION_PATH $SOLUTION_FILE
-        if [ $? -ne 0 ]; then
-            echo "Compilation error: $SOLUTION_FILE compilation failed"
-            exit 2
-        fi
-        if [ ! -f "$SOLUTION_PATH/$BASE_NAME.class" ]; then
-            echo "File not found: $SOLUTION_PATH/$BASE_NAME.class file does not exist"
-            exit 6
-        fi
-        ;;
-    PYTHON)
+if [ ! -f "$INPUT_FILE" ]; then
+    echo "File not found: $INPUT_FILE file does not exist"
+    exit 6
+fi
+
+if [ ! -f "$SOLUTION_FILE" ]; then
+    echo "File not found: $SOLUTION_FILE file does not exist"
+    exit 6
+fi
+
+if ! command -v zip >/dev/null 2>&1; then
+    echo "File not found: zip command does not exist"
+    exit 6
+fi
+
+INPUT_BASENAME=$(basename "$INPUT_FILE")
+case "$INPUT_BASENAME" in
+    *.in)
+        OUTPUT_FILE="./output/${INPUT_BASENAME%.in}.out"
         ;;
     *)
-        echo "Unsupported language: $LANG_TYPE"
+        echo "Unsupported input file extension: $INPUT_FILE"
         exit 5
         ;;
 esac
+
+mkdir -p ./output
+
+zip -j -q "$ZIP_FILE" "$SOLUTION_FILE"
+if [ $? -ne 0 ]; then
+    echo "Compression error: failed to create $ZIP_FILE"
+    exit 2
+fi
+
+g++ -std=c++11 "$SOLUTION_FILE" -o "$SOLUTION_PATH/$BASE_NAME" -O2 -lpthread
+if [ $? -ne 0 ]; then
+    echo "Compilation error: $SOLUTION_FILE compilation failed"
+    exit 2
+fi
+if [ ! -f "$SOLUTION_PATH/$BASE_NAME" ]; then
+    echo "File not found: $SOLUTION_PATH/$BASE_NAME file does not exist"
+    exit 6
+fi
 
 echo "选手作品编译完成"
 
@@ -78,7 +72,9 @@ fi
 chmod +x Runner Interactor
 
 echo "Begin running ..."
-./Runner $INPUT_FILE $OUTPUT_FILE $LANG_TYPE $SOLUTION_PATH $BASE_NAME
+./Runner "$INPUT_FILE" "$OUTPUT_FILE" "$LANG_TYPE" "$SOLUTION_PATH" "$BASE_NAME"
 
 echo "Finish process"
+echo "Output file: $OUTPUT_FILE"
+echo "Zip file: $ZIP_FILE"
 exit 0

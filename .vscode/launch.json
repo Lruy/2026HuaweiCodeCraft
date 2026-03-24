@@ -8,7 +8,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_1.stdin' > '${workspaceFolder}/build-debug/practice_1.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_1.stdin' > '${workspaceFolder}/build/practice_1.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -43,7 +43,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_2.stdin' > '${workspaceFolder}/build-debug/practice_2.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_2.stdin' > '${workspaceFolder}/build/practice_2.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -78,7 +78,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_3.stdin' > '${workspaceFolder}/build-debug/practice_3.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_3.stdin' > '${workspaceFolder}/build/practice_3.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -113,7 +113,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_4.stdin' > '${workspaceFolder}/build-debug/practice_4.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_4.stdin' > '${workspaceFolder}/build/practice_4.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -148,7 +148,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_5.stdin' > '${workspaceFolder}/build-debug/practice_5.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_5.stdin' > '${workspaceFolder}/build/practice_5.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -183,7 +183,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_6.stdin' > '${workspaceFolder}/build-debug/practice_6.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_6.stdin' > '${workspaceFolder}/build/practice_6.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
@@ -218,7 +218,7 @@
             "program": "/bin/bash",
             "args": [
                 "-lc",
-                "exec '${workspaceFolder}/build-debug/Solution' < '${workspaceFolder}/build-debug/practice_7.stdin' > '${workspaceFolder}/build-debug/practice_7.solution.out'"
+                "exec '${workspaceFolder}/build/Solution' < '${workspaceFolder}/build/practice_7.stdin' > '${workspaceFolder}/build/practice_7.solution.out'"
             ],
             "stopAtEntry": false,
             "cwd": "${workspaceFolder}",
