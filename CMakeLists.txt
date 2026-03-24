@@ -1,6 +1,10 @@
 cmake_minimum_required(VERSION 3.10)
 project(QuomAmalgamation)
 
+set(CMAKE_CXX_STANDARD 11)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
 # 1. 在系统中查找 quom 命令
 find_program(QUOM_EXECUTABLE NAMES quom)
 if(NOT QUOM_EXECUTABLE)
