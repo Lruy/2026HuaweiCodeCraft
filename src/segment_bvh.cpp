@@ -96,15 +96,11 @@ NearestPointResult SegmentBVH::QueryNearestPoint(const Vector2D& point) const
         return result;
     }
 
-    for (size_t i = 0; i < segments_.size(); ++i) {
-        const Vector2D candidate = segment_bvh_internal::ClosestPointOnSegment(point, segments_[i]);
-        const double distance_sq = (candidate - point).LengthSquared();
-        if (distance_sq < result.distance_sq) {
-            result.point = candidate;
-            result.distance_sq = distance_sq;
-            result.found = true;
-        }
+    if (root_index_ < 0) {
+        return result;
     }
+
+    QueryNode(root_index_, point, &result);
     return result;
 }
 
@@ -153,8 +149,10 @@ int SegmentBVH::BuildNode(int begin, int end)
                 < segment_bvh_internal::SegmentCenterAlongAxis(rhs, axis);
         });
 
-    nodes_[node_index].left = BuildNode(begin, mid);
-    nodes_[node_index].right = BuildNode(mid, end);
+    const int left_child = BuildNode(begin, mid);
+    const int right_child = BuildNode(mid, end);
+    nodes_[node_index].left = left_child;
+    nodes_[node_index].right = right_child;
     return node_index;
 }
 

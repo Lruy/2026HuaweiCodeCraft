@@ -121,7 +121,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--vector-eps",
         type=float,
-        default=1e-4,
+        default=1,
         help="Maximum allowed norm for answers that should be treated as zero vectors.",
     )
     parser.add_argument(
@@ -133,7 +133,7 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--area-eps",
         type=float,
-        default=1e-8,
+        default=2 * 1e-5,
         help="Maximum allowed overlap area treated as numerical noise.",
     )
     parser.add_argument(

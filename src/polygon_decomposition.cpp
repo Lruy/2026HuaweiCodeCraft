@@ -210,11 +210,8 @@ bool IsEar(
 
 std::vector<IndexedPolygonPiece> TriangulateEarClippingIndexed(const Polygon& polygon)
 {
-    Polygon normalized = EnsureCCWPolygon(polygon);
-    const std::vector<Vector2D>& vertices = normalized.vertices;
-    if (vertices.size() < 3) {
-        return std::vector<IndexedPolygonPiece>();
-    }
+    // Original input polygons are assumed simple, CCW, and free of duplicate/collinear vertices.
+    const std::vector<Vector2D>& vertices = polygon.vertices;
 
     std::vector<VertexNode> nodes(vertices.size());
     for (size_t i = 0; i < vertices.size(); ++i) {

@@ -17,8 +17,6 @@ Solver::Solver(Polygon polygon1, Polygon polygon2)
 
 void Solver::PreProcess()
 {
-    UpdateRouteContext();
-
     switch (route_context_.route_type) {
     case RouteType::kConvexConvex:
         if (convex_convex_solver_) {
@@ -57,31 +55,18 @@ Vector2D Solver::Solve(const Vector2D& vec) const
 
 bool Solver::IsConvexPolygon(const Polygon& polygon)
 {
+    // Original input polygons are assumed simple, CCW, and free of duplicate/collinear vertices.
     const std::vector<Vector2D>& vertices = polygon.vertices;
-    if (vertices.size() < 3) {
-        return false;
-    }
-
-    int orientation = 0;
     for (size_t i = 0; i < vertices.size(); ++i) {
         const Vector2D edge1 = vertices[(i + 1) % vertices.size()] - vertices[i];
         const Vector2D edge2 = vertices[(i + 2) % vertices.size()] - vertices[(i + 1) % vertices.size()];
         const double cross = edge1.Cross(edge2);
-
-        if (cross > kConvexityEpsilon) {
-            if (orientation < 0) {
-                return false;
-            }
-            orientation = 1;
-        } else if (cross < -kConvexityEpsilon) {
-            if (orientation > 0) {
-                return false;
-            }
-            orientation = -1;
+        if (cross <= kConvexityEpsilon) {
+            return false;
         }
     }
 
-    return orientation != 0;
+    return true;
 }
 
 Solver::RouteType Solver::SelectRoute(bool polygon1_is_convex, bool polygon2_is_convex)

@@ -9,10 +9,6 @@ namespace convex_minkowski_internal {
 
 void RotateToLowestVertex(std::vector<Vector2D>& vertices)
 {
-    if (vertices.empty()) {
-        return;
-    }
-
     size_t start = 0;
     for (size_t i = 1; i < vertices.size(); ++i) {
         if (vertices[i].y < vertices[start].y

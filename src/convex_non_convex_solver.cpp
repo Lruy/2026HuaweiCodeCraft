@@ -5,7 +5,6 @@
 #include "polygon_decomposition.h"
 #include "polygon_union.h"
 
-#include <algorithm>
 #include <vector>
 
 namespace convex_non_convex_solver_internal {
@@ -17,23 +16,6 @@ double SignedArea(const std::vector<Vector2D>& vertices)
         area += vertices[i].Cross(vertices[(i + 1) % vertices.size()]);
     }
     return area * 0.5;
-}
-
-void AppendRingSegments(const Ring& ring, std::vector<BoundarySegment>* segments)
-{
-    if (ring.vertices.size() < 2) {
-        return;
-    }
-
-    for (size_t i = 0; i < ring.vertices.size(); ++i) {
-        const Vector2D& start = ring.vertices[i];
-        const Vector2D& end = ring.vertices[(i + 1) % ring.vertices.size()];
-        if ((end - start).LengthSquared()
-            <= geometry_constants::kBoundaryEpsilon * geometry_constants::kBoundaryEpsilon) {
-            continue;
-        }
-        segments->push_back(BoundarySegment(start, end));
-    }
 }
 
 } // namespace convex_non_convex_solver_internal
@@ -54,7 +36,6 @@ ConvexNonConvexSolver::ConvexNonConvexSolver(
 void ConvexNonConvexSolver::PreProcess()
 {
     preprocess_successful_ = false;
-    nfp_union_ = ComplexPolygon();
     nfp_pieces_.clear();
     boundary_bvh_.Build(std::vector<BoundarySegment>());
 
@@ -72,7 +53,7 @@ void ConvexNonConvexSolver::PreProcess()
         return;
     }
 
-    const std::vector<Polygon> convex_parts = TriangulateEarClipping(*non_convex_polygon);
+    const std::vector<Polygon> convex_parts = DecomposeToConvexPieces(*non_convex_polygon);
     if (convex_parts.empty()) {
         return;
     }
@@ -96,8 +77,7 @@ void ConvexNonConvexSolver::PreProcess()
     }
 
     nfp_pieces_ = nfp_pieces;
-    nfp_union_ = UnionAllConvexPolygons(nfp_pieces);
-    const std::vector<BoundarySegment> boundary_segments = BuildUnionBoundarySegments(nfp_pieces_);
+    const std::vector<BoundarySegment> boundary_segments = BuildUnionBoundarySegments(nfp_pieces);
 
     if (boundary_segments.empty()) {
         return;
@@ -113,17 +93,14 @@ Vector2D ConvexNonConvexSolver::Solve(const Vector2D& vec) const
         return Vector2D();
     }
 
-    const double boundary_distance = boundary_bvh_.QueryDistanceToBoundary(vec);
-    if (boundary_distance <= geometry_constants::kBoundaryEpsilon) {
-        return Vector2D();
-    }
-
     if (!ConvexPolygonsUnionContainsStrict(nfp_pieces_, vec)) {
         return Vector2D();
     }
 
     const NearestPointResult nearest = boundary_bvh_.QueryNearestPoint(vec);
-    if (!nearest.found) {
+    if (!nearest.found
+        || nearest.distance_sq
+            <= geometry_constants::kBoundaryEpsilon * geometry_constants::kBoundaryEpsilon) {
         return Vector2D();
     }
 
