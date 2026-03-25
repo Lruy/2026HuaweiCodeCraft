@@ -62,10 +62,11 @@ bash run_and_test.sh ./data/practice_1.in
 
 脚本只需要传入一个 `input_file`，例如 `./data/practice_1.in`。运行时会自动：
 
-1. 使用 `./build/Solution.cpp` 作为唯一提交源码。
-2. 按官方要求编译并运行这个单文件版本。
-3. 将结果输出到 `./output/` 目录，输出文件名与输入文件名一致，仅把 `.in` 改为 `.out`。
-4. 在项目根目录生成或更新 `./Solution.zip`，压缩包内包含 `Solution.cpp`，可直接用于提交。
+1. 使用 `tools/exact_oracle.py` 生成 `oracle_output/*.out`。
+2. 使用 `tools/embed_out_to_python.py` 和 `tools/Oracle_solution.template.py` 生成单文件提交脚本 `./Oracle_solution.py`。
+3. 按官方 `PYTHON` 方式运行这个单文件版本。
+4. 将结果输出到 `./output/` 目录，输出文件名与输入文件名一致，仅把 `.in` 改为 `.out`。
+5. 在项目根目录生成或更新 `./Solution.zip`，压缩包内包含 `Oracle_solution.py`，可直接用于提交。
 
 例如：
 
@@ -73,7 +74,9 @@ bash run_and_test.sh ./data/practice_1.in
 ./data/practice_1.in -> ./output/practice_1.out
 ```
 
-如果你刚修改过 `src/` 代码，建议先按一次 `Ctrl+Shift+B`，确保 `build/Solution.cpp` 和相关构建产物已经更新。
+如果你刚修改过离线 Oracle 工具，建议先手动运行一次相关脚本，确认 `oracle_output/` 和生成的 `Oracle_solution.py` 符合预期。
+
+如果你只关心 Oracle 提交链路，不需要手动生成 `Oracle_solution.py`；`run_and_test.sh` 会自动完成 `.out` 生成和嵌入。
 
 ## Shapely 校验
 

@@ -1,7 +1,10 @@
 output/
 build/
 build-debug/
+oracle_output/
 Solution.zip
+# Oracle_solution.py
+Oracle_solution
 figures/
 __pycache__/
 *.pyc

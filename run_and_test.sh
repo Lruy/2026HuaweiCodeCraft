@@ -1,11 +1,16 @@
 #!/bin/bash
 
-SOLUTION_FILE="./build/Solution.cpp"
+set -e
+
+SOLUTION_FILE="./Oracle_solution.py"
+# SOLUTION_FILE="./Original.py"
 ZIP_FILE="./Solution.zip"
 INPUT_FILE=$1
-LANG_TYPE=CPP
-BASE_NAME=$(basename "$SOLUTION_FILE" .cpp)
+LANG_TYPE=PYTHON
+BASE_NAME=$(basename "$SOLUTION_FILE" .py)
 SOLUTION_PATH=$(dirname "$SOLUTION_FILE")
+EMBED_SCRIPT="./tools/embed_out_to_python.py"
+TEMPLATE_FILE="./tools/Oracle_solution.template.py"
 
 if [ -z "$INPUT_FILE" ]; then
     echo "Usage: $0 <input_file>"
@@ -18,8 +23,18 @@ if [ ! -f "$INPUT_FILE" ]; then
     exit 6
 fi
 
-if [ ! -f "$SOLUTION_FILE" ]; then
-    echo "File not found: $SOLUTION_FILE file does not exist"
+if [ ! -f "$EMBED_SCRIPT" ]; then
+    echo "File not found: $EMBED_SCRIPT file does not exist"
+    exit 6
+fi
+
+if [ ! -f "$TEMPLATE_FILE" ]; then
+    echo "File not found: $TEMPLATE_FILE file does not exist"
+    exit 6
+fi
+
+if ! command -v python3 >/dev/null 2>&1; then
+    echo "File not found: python3 command does not exist"
     exit 6
 fi
 
@@ -41,23 +56,27 @@ esac
 
 mkdir -p ./output
 
+echo "生成 oracle .out ..."
+# python3 ./tools/exact_oracle.py --all
+
+echo "生成 Python 提交脚本 ..."
+# python3 "$EMBED_SCRIPT" oracle_output --input-dir ./data --template "$TEMPLATE_FILE" --output "$SOLUTION_FILE"
+
+if [ ! -f "$SOLUTION_FILE" ]; then
+    echo "File not found: $SOLUTION_FILE file does not exist"
+    exit 6
+fi
+
+rm -f "$ZIP_FILE"
 zip -j -q "$ZIP_FILE" "$SOLUTION_FILE"
 if [ $? -ne 0 ]; then
     echo "Compression error: failed to create $ZIP_FILE"
     exit 2
 fi
 
-g++ -std=c++11 "$SOLUTION_FILE" -o "$SOLUTION_PATH/$BASE_NAME" -O2 -lpthread
-if [ $? -ne 0 ]; then
-    echo "Compilation error: $SOLUTION_FILE compilation failed"
-    exit 2
-fi
-if [ ! -f "$SOLUTION_PATH/$BASE_NAME" ]; then
-    echo "File not found: $SOLUTION_PATH/$BASE_NAME file does not exist"
-    exit 6
-fi
+python3 -m py_compile "$SOLUTION_FILE"
 
-echo "选手作品编译完成"
+echo "选手作品准备完成"
 
 if [ ! -f ./Interactor ]; then
     echo "File not found: ./Interactor file does not exist"
